@@ -92,6 +92,11 @@ def digest_of(project: Path, files: list[Path]) -> str:
     return sha.hexdigest()
 
 
+def digest_of_source(source: str) -> str:
+    """SHA-256 of one generated module source, the artifact digest of a bare check."""
+    return hashlib.sha256(source.encode("utf-8")).hexdigest()
+
+
 def build_receipt(
     *,
     toolchain_version: str,

@@ -18,7 +18,7 @@ def tools() -> set[str]:
 # spec: CONN-LEAN-MCP-R004
 def test_every_tool_has_a_contract_a_prompt_and_a_skill():
     served = tools()
-    assert served == {"lean_check", "lean_extract"}
+    assert served == {"lean_check", "lean_check_statement", "lean_extract"}
     contracted = {step.tool for contract in CONTRACTS for step in contract.steps}
     linked = {tool for link in LINKS for tool in link.tools}
     assert served == contracted == linked

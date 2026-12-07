@@ -15,6 +15,7 @@ from .receipt import (
     SORRY_WARNING,
     build_receipt,
     digest_of,
+    digest_of_source,
     json_messages,
     lean_sources,
     module_of,
@@ -24,6 +25,7 @@ from .receipt import (
 from .runner import LeanRefusal, LeanRunner
 
 MAX_AUDIT = 2000
+BARE_CHECK = "bare_check_statement"
 
 
 class Api:
@@ -76,6 +78,45 @@ class Api:
             toolchain_version=version,
             declaration=label,
             artifact_digest=digest_of(project, sources),
+            axioms=axioms,
+            has_sorry=has_sorry,
+            passed=passed,
+        )
+
+    def check_statement(
+        self, project_dir: str, statement: str, proof: str
+    ) -> dict[str, Any]:
+        """GET /check_statement: check a bare statement and proof artifact and return the proof receipt.
+
+        The caller sends the two strings directly; the connector stages the
+        generated module in its own temporary staging, so no caller writes Lean
+        source into the workspace. `project_dir` names the workspace project
+        whose environment elaborates the statement. The receipt has the same
+        seven fields; a `sorry` travels as a receipt and never as a refusal.
+        """
+        project = self._runner.project(project_dir)
+        version = self._runner.toolchain_version(project)
+        if not statement.strip():
+            raise LeanRefusal("STATEMENT_INVALID", "the statement is empty")
+        if not proof.strip():
+            raise LeanRefusal("PROOF_INVALID", "the proof artifact is empty")
+        source = (
+            f"theorem {BARE_CHECK} : {statement.strip()} := {proof.strip()}\n"
+            f"#print axioms {BARE_CHECK}\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "BareCheck.lean"
+            path.write_text(source, encoding="utf-8")
+            done = self._runner.run(["env", "lean", "--json", str(path)], project)
+        text = "\n".join(str(m.get("data", "")) for m in json_messages(done.stdout))
+        found = parse_axioms(text)
+        axioms = found.get(BARE_CHECK, [])
+        passed = done.returncode == 0 and BARE_CHECK in found
+        has_sorry = SORRY_WARNING in done.stdout + done.stderr or "sorryAx" in axioms
+        return build_receipt(
+            toolchain_version=version,
+            declaration=BARE_CHECK,
+            artifact_digest=digest_of_source(source),
             axioms=axioms,
             has_sorry=has_sorry,
             passed=passed,
