@@ -19,7 +19,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let wanted : NameSet := args.foldl (fun s a => s.insert a.toName) {}
   let imports := args.toArray.map fun a => ({ module := a.toName } : Import)
-  withImportModules imports {} 0 fun env => do
+  withImportModules imports {} fun env => do
     let hdr := env.header
     for i in [0:hdr.moduleNames.size] do
       let m := hdr.moduleNames[i]!
