@@ -32,6 +32,22 @@ def test_real_check_fails_a_sorry():
     assert receipt["verdict"] == "fail"
 
 
+# spec: CONN-LEAN-MCP-R005
+def test_real_bare_check_passes_a_clean_statement():
+    api = Api(LeanRunner(FIXTURES, timeout_s=900))
+    receipt = api.check_statement("tiny", statement="1 = 1", proof="rfl")
+    assert receipt["verdict"] == "pass"
+    assert receipt["has_sorry"] is False
+
+
+# spec: CONN-LEAN-MCP-R005
+def test_real_bare_check_travels_a_sorry_as_a_receipt():
+    api = Api(LeanRunner(FIXTURES, timeout_s=900))
+    receipt = api.check_statement("tiny", statement="1 = 1", proof="sorry")
+    assert receipt["has_sorry"] is True
+    assert receipt["verdict"] == "fail"
+
+
 # spec: CONN-LEAN-MCP-R002
 def test_real_extract_lists_declarations_and_edges():
     api = Api(LeanRunner(FIXTURES, timeout_s=900))

@@ -67,6 +67,29 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
+        "check-statement",
+        (
+            ToolStep(
+                "lean_check_statement",
+                params=("project_dir", "statement", "proof"),
+                result=(
+                    "checker_id",
+                    "toolchain_version",
+                    "declaration",
+                    "artifact_digest",
+                    "axioms",
+                    "has_sorry",
+                    "verdict",
+                ),
+                refusals=(
+                    *_COMMON,
+                    Refusal("STATEMENT_INVALID", "the statement is empty"),
+                    Refusal("PROOF_INVALID", "the proof artifact is empty"),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
         "extract-declarations",
         (
             ToolStep(
@@ -96,6 +119,12 @@ LINKS = (
         skills=("lean-proof-checking",),
     ),
     SurfaceLink(
+        "check-statement",
+        tools=("lean_check_statement",),
+        prompts=("lean-operator", "lean-verifier"),
+        skills=("lean-proof-checking",),
+    ),
+    SurfaceLink(
         "extract-declarations",
         tools=("lean_extract",),
         prompts=("lean-operator", "lean-verifier"),
@@ -111,4 +140,8 @@ LOCATIONS = (
         federation_key="name",
     ),
 )
-ROLES = (BusinessRole("verifier", tasks=("check-proof", "extract-declarations")),)
+ROLES = (
+    BusinessRole(
+        "verifier", tasks=("check-proof", "check-statement", "extract-declarations")
+    ),
+)

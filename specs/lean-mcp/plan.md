@@ -4,7 +4,7 @@ Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
 
 ## Summary
 
-`lean_mcp` wraps the `lake` command line in bounded subprocesses and serves two tools: `lean_check` and `lean_extract`.
+`lean_mcp` wraps the `lake` command line in bounded subprocesses and serves three tools: `lean_check`, `lean_check_statement` and `lean_extract`.
 
 ## Technical Context
 
@@ -16,7 +16,7 @@ Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
 - **Project Type**: connector (MCP server)
 - **Performance Goals**: N/A
 - **Constraints**: one tool per operation; every process is a bounded subprocess
-- **Scale/Scope**: 4 rows
+- **Scale/Scope**: 5 rows
 
 ## Constitution Check
 
@@ -40,14 +40,14 @@ No unknowns. Each row names the code it touches.
 - **Owner:** this connector owns the checker calls and the receipt mapping. The knowledge engine owns standing.
 - **Cohesion:** one file starts processes (`runner.py`), one parses output (`receipt.py`), one holds the operations (`api_client.py`).
 - **Dependency direction:** the connector depends on the SDK only. It never calls the engine.
-- **Interface depth:** two tools hide the build, the audit and the digest behind one call each.
-- **Special cases:** a declaration check audits one name; a file or project check audits every theorem found by extraction.
+- **Interface depth:** two tools hide the build, the audit and the digest behind one call each. The bare check hides the staging of the generated module behind the two strings.
+- **Special cases:** a declaration check audits one name; a file or project check audits every theorem found by extraction; a bare check stages one generated module in the connector's own temporary staging, like the audit script, so no caller writes Lean source into the workspace.
 - **State:** none. Each call is stateless; the only writes are the project's own build directory.
 - **Environment:** `LEAN_WORKSPACE_ROOT`, `LEAN_TIMEOUT_S`, `LAKE_BIN` and `LEAN_TOOLCHAIN`; the toolchain is installed on the run host only.
 
 ### Architecture
 
-`lean_mcp/api_client.py` holds one method per operation: `check` and `extract`. `lean_mcp/runner.py` is the only code that starts a process. It runs `lake` with no shell, a minimal environment, a working directory inside `LEAN_WORKSPACE_ROOT` and a timeout. `lean_mcp/receipt.py` parses Lean output and builds the receipt. `lean_mcp/auth.py` builds the client. The SDK `Connector` serves one tool per method.
+`lean_mcp/api_client.py` holds one method per operation: `check`, `check_statement` and `extract`. `lean_mcp/runner.py` is the only code that starts a process. It runs `lake` with no shell, a minimal environment, a working directory inside `LEAN_WORKSPACE_ROOT` and a timeout. `lean_mcp/receipt.py` parses Lean output and builds the receipt. `lean_mcp/auth.py` builds the client. The SDK `Connector` serves one tool per method.
 
 ### Interfaces
 
@@ -55,14 +55,7 @@ Entry point `scion_sdk.connector`: `lean-mcp = "lean_mcp:connector"`.
 
 Settings: `LEAN_WORKSPACE_ROOT` (required), `LEAN_TIMEOUT_S` (default 600), `LAKE_BIN` (default `lake`), `LEAN_TOOLCHAIN` (optional pin; the project's `lean-toolchain` file is the default pin).
 
-Receipt: `checker_id` is `lean4`. `artifact_digest` is the SHA-256 of the checked sources and the pin files. `axioms` is the sorted union of `#print axioms` output. `verdict` is `pass` only for a clean build with no `sorry`.
-
-## Production caller chain
-
-MCP tool `lean_check` → `lean_mcp/api_client.py::Api.check` → `lean_mcp/runner.py::LeanRunner.toolchain_version`, `LeanRunner.run` (`lake build`, `lake env lean --json`) → `lean_mcp/receipt.py::build_receipt`.
-
-MCP tool `lean_extract` → `Api.extract` → `Api._extract` → `LeanRunner.run` (`lake env lean --run lean/Extract.lean`).
-
+Receipt: `checker_id` is `lean4`, the one value of the pinned vocabulary the consumer validates. `artifact_digest` is the sha256 digest of the checked sources and the pin files, or of the generated module source for a bare check. `axioms` is the sorted union of `#print axioms` output. `verdict` is `pass` only for a clean build with no `sorry`.
 
 ## Phase 2: Task approach
 
@@ -76,6 +69,14 @@ None. The constitution check passed.
 
 The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `secrets`, `tests-fast`. Each row names its proving test. No suppression and no duplicate implementation.
 
+## Production caller chain
+
+MCP tool `lean_check` → `lean_mcp/api_client.py::Api.check` → `lean_mcp/runner.py::LeanRunner.toolchain_version`, `LeanRunner.run` (`lake build`, `lake env lean --json`) → `lean_mcp/receipt.py::build_receipt`.
+
+MCP tool `lean_check_statement` → `Api.check_statement` → `LeanRunner.toolchain_version`, `LeanRunner.run` (`lake env lean --json` on the staged module) → `build_receipt`.
+
+MCP tool `lean_extract` → `Api.extract` → `Api._extract` → `LeanRunner.run` (`lake env lean --run lean/Extract.lean`).
+
 ## Cross-repo seams
 
-- The receipt is recorded in the knowledge engine as evidence through its claim surface: `contracts/receipt.md` (`CONN-LEAN-MCP-R001`). The engine owns standing and the `formalizes` edge. This connector never writes to the engine.
+- The receipt is recorded in the knowledge engine as evidence through its claim surface: `contracts/receipt.md` (provider rows `CONN-LEAN-MCP-R001` and `CONN-LEAN-MCP-R005`, consumer `MEDULLA-DECISION-ENGINE-R652.10`). The engine owns standing and the `formalizes` edge, and this connector never writes to the engine. On the seam: `checker_id` stays `lean4`, the one value of the pinned vocabulary the consumer validates, and drift is refused `PROOF_RECEIPT_INVALID`; a `sorry` travels as a receipt (`verdict fail`, `has_sorry true`), recorded as-is and never as a refusal; `LEAN_TIMEOUT_S` is the tool-level cap of every run, and the consumer's budget discipline is a separate layer above the cap.
