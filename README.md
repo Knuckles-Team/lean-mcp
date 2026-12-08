@@ -47,6 +47,7 @@
 | MCP Tool | Description |
 |----------|-------------|
 | `lean_check` | Checks a project, a file or one declaration against the pinned toolchain. Returns a proof receipt: `checker_id`, `toolchain_version`, `declaration`, `artifact_digest`, `axioms`, `has_sorry`, `verdict`. A `sorry` fails the receipt. Axioms come from `#print axioms`. |
+| `lean_check_statement` | Checks a bare statement and proof artifact: the caller sends the two strings and the connector stages the generated module, so no caller writes Lean source into the workspace. Returns the same seven-field proof receipt. |
 | `lean_extract` | Lists the declarations (theorem, definition, structure, inductive, instance), their dependency edges and the module imports of a project, read by Lean itself. |
 
 ### MCP Configuration Examples

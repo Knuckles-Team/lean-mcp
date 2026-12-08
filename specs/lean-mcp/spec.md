@@ -8,7 +8,7 @@ Depends-on: [Machine-checked proof evidence](https://github.com/Knuckles-Team/me
 
 ## Purpose and user stories
 
-The connector checks Lean proofs against a pinned toolchain and returns a typed proof receipt. It extracts declarations and dependency edges from a Lean project. It ships an ontology pack that extends the core ontology only.
+The connector checks Lean proofs against a pinned toolchain and returns a typed proof receipt. It checks a bare statement and proof artifact without a generated project, staging the module itself. It extracts declarations and dependency edges from a Lean project. It ships an ontology pack that extends the core ontology only.
 
 ## Why a new spec
 
@@ -16,7 +16,7 @@ The specs of this repository were read; none owns the Lean operations. The searc
 
 ## Scope and interfaces
 
-In scope: the `lean` and `lake` calls, the receipt mapping, the declaration extraction, the ontology pack, and the prompts, skills and tool-use contracts of each tool. Out of scope: claim standing, evidence storage and the `formalizes` edge, which the knowledge engine owns. Server start, version files, container files and gates, which the SDK and pipelines own.
+In scope: the `lean` and `lake` calls, the receipt mapping, the bare statement and proof-artifact check, the declaration extraction, the ontology pack, and the prompts, skills and tool-use contracts of each tool. Out of scope: claim standing, evidence storage and the `formalizes` edge, which the knowledge engine owns. Server start, version files, container files and gates, which the SDK and pipelines own.
 
 ## User Scenarios & Testing
 
@@ -29,12 +29,14 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 1. **Given** a project with a finished proof, **When** the agent calls `lean_check` for the declaration, **Then** the receipt has verdict `pass`, `has_sorry` false and the axioms that `#print axioms` lists.
 2. **Given** a proof with `sorry`, **When** the agent calls `lean_check`, **Then** the receipt has `has_sorry` true and verdict `fail`.
 3. **Given** a project, **When** the agent calls `lean_extract`, **Then** it receives declarations, dependency edges and module imports.
+4. **Given** a statement and a proof artifact with no project of the caller's, **When** the agent calls `lean_check_statement`, **Then** the receipt has the seven fields and the connector staged the generated module itself.
 
 ### Edge Cases
 
 - A toolchain other than the pin is refused with `TOOLCHAIN_MISMATCH`.
 - A run past the time limit is killed and refused with `CHECK_TIMEOUT`.
 - A path outside the workspace root is refused with `PATH_OUTSIDE_WORKSPACE`.
+- An empty statement or proof artifact is refused with `STATEMENT_INVALID` or `PROOF_INVALID`.
 
 ## Requirements
 
@@ -42,11 +44,13 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 - **FR-002**: Extract. Rows: `CONN-LEAN-MCP-R002`.
 - **FR-003**: Pack. Rows: `CONN-LEAN-MCP-R003`.
 - **FR-004**: Surfaces. Rows: `CONN-LEAN-MCP-R004`.
+- **FR-005**: Bare check. Rows: `CONN-LEAN-MCP-R005`.
 
 ## Success Criteria
 
 - **SC-001**: A finished proof returns verdict `pass`; a `sorry` returns verdict `fail`. Rows: `CONN-LEAN-MCP-R001`.
 - **SC-002**: The pack declares no term that core declares. Rows: `CONN-LEAN-MCP-R003`.
+- **SC-003**: A bare statement and proof artifact return one receipt with the seven fields; a `sorry` stays a receipt with verdict `fail`. Rows: `CONN-LEAN-MCP-R005`.
 
 ## Assumptions
 
@@ -62,3 +66,4 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 | FR-002 | `CONN-LEAN-MCP-R002` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-LEAN-MCP-R003` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LEAN-MCP-R004` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-LEAN-MCP-R005` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
