@@ -19,7 +19,9 @@ unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let wanted : NameSet := args.foldl (fun s a => s.insert a.toName) {}
   let imports := args.toArray.map fun a => ({ module := a.toName } : Import)
-  withImportModules imports {} fun env => do
+  -- The order of `trustLevel` and `act` differs across Lean versions (trustLevel before
+  -- act in 4.15.0, after it in 4.36.0); named arguments keep one source correct everywhere.
+  withImportModules (imports := imports) (opts := {}) (trustLevel := 0) (act := fun env => do
     let hdr := env.header
     for i in [0:hdr.moduleNames.size] do
       let m := hdr.moduleNames[i]!
@@ -41,4 +43,4 @@ unsafe def main (args : List String) : IO UInt32 := do
             let depJson := deps.toList.toArray.map fun d => Json.str d.toString
             IO.println (Json.mkObj [("t", "decl"), ("name", n.toString), ("kind", kind),
               ("module", m.toString), ("deps", Json.arr depJson)]).compress
-    return 0
+    return 0)
