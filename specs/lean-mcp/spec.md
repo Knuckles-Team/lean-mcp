@@ -1,6 +1,7 @@
 # CONN-LEAN-MCP — Lean connector
 
 Component: Lean connector
+Part: conn.knowledge.lean-mcp — lean-mcp
 
 Owner: lean-mcp.
 
