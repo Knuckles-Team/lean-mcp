@@ -1,0 +1,37 @@
+{
+  "topic": "lean-mcp — lean connector",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Lean Mcp is a Model Context Protocol (MCP) server for the Lean theorem prover."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "lean-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Proof receipts: checker_id, toolchain_version, declaration, artifact_digest, axioms, has_sorry and verdict; a sorry fails the receipt and axioms come from #print axioms."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Declaration extraction: theorems, definitions, structures, inductives and instances, their dependency edges and the module imports, read by Lean itself."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Built on the shared connector SDK (scion-sdk)."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Packaged content: skills, operator and verifier prompts, and an ontology pack ship in the package."
+    }
+  ]
+}
