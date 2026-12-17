@@ -80,3 +80,5 @@ MCP tool `lean_extract` → `Api.extract` → `Api._extract` → `LeanRunner.run
 ## Cross-repo seams
 
 - The receipt is recorded in the knowledge engine as evidence through its claim surface: `contracts/receipt.md` (provider rows `CONN-LEAN-MCP-R001` and `CONN-LEAN-MCP-R005`, consumer `MEDULLA-DECISION-ENGINE-R652.10`). The engine owns standing and the `formalizes` edge, and this connector never writes to the engine. On the seam: `checker_id` stays `lean4`, the one value of the pinned vocabulary the consumer validates, and drift is refused `PROOF_RECEIPT_INVALID`; a `sorry` travels as a receipt (`verdict fail`, `has_sorry true`), recorded as-is and never as a refusal; `LEAN_TIMEOUT_S` is the tool-level cap of every run, and the consumer's budget discipline is a separate layer above the cap.
+- The network check is recorded by the engine: `contracts/network-check.md` (provider `CONN-LEAN-MCP-R033`, consumer `MEDULLA-LEAN-JUSTIFICATION-R009.1`).
+- The export match is called by the training connector: `contracts/export-match.md` (provider `CONN-LEAN-MCP-R035`, consumer `CONN-DATA-SCIENCE-MCP-NETWORK-TRAINING-R003`).

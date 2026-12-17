@@ -46,12 +46,19 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 - **FR-003**: Pack. Rows: `CONN-LEAN-MCP-R003`.
 - **FR-004**: Surfaces. Rows: `CONN-LEAN-MCP-R004`.
 - **FR-005**: Bare check. Rows: `CONN-LEAN-MCP-R005`.
+- **FR-006**: The connector keeps an offline build cache and limits every check process. Rows: `CONN-LEAN-MCP-R030`, `CONN-LEAN-MCP-R030.1`, `CONN-LEAN-MCP-R030.2`.
+- **FR-007**: The connector runs a pinned neural-network proof environment as an isolated, optional toolchain. Rows: `CONN-LEAN-MCP-R032`.
+- **FR-008**: The connector checks a network description and returns claims with a level each and the claims it does not make. Rows: `CONN-LEAN-MCP-R033`, `CONN-LEAN-MCP-R033.1`, `CONN-LEAN-MCP-R033.2`, `CONN-LEAN-MCP-R033.3`, `CONN-LEAN-MCP-R033.4`, `CONN-LEAN-MCP-R033.5`, `CONN-LEAN-MCP-R033.6`.
+- **FR-009**: The connector checks that a trained export matches the checked description by digest and by structure. Rows: `CONN-LEAN-MCP-R035`.
 
 ## Success Criteria
 
 - **SC-001**: A finished proof returns verdict `pass`; a `sorry` returns verdict `fail`. Rows: `CONN-LEAN-MCP-R001`.
 - **SC-002**: The pack declares no term that core declares. Rows: `CONN-LEAN-MCP-R003`.
 - **SC-003**: A bare statement and proof artifact return one receipt with the seven fields; a `sorry` stays a receipt with verdict `fail`. Rows: `CONN-LEAN-MCP-R005`.
+- **SC-004**: A warm cache checks offline and a cold cache refuses with `CACHE_MISS`. Rows: `CONN-LEAN-MCP-R030.1`.
+- **SC-005**: The parameter count and memory of a small perceptron are proved about its description with a passing receipt. Rows: `CONN-LEAN-MCP-R033.2`.
+- **SC-006**: No result or prompt uses the words correct, safe or verified for a network. Rows: `CONN-LEAN-MCP-R033.5`.
 
 ## Assumptions
 
