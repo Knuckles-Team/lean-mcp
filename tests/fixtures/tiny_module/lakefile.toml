@@ -1,0 +1,5 @@
+name = "tiny_module"
+defaultTargets = ["TinyModule"]
+
+[[lean_lib]]
+name = "TinyModule"

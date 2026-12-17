@@ -8,8 +8,9 @@ import pytest
 
 from lean_mcp.api_client import Api
 from lean_mcp.runner import Completed, LeanRunner
+from lean_mcp.standard import standard_toolchain, standard_version
 
-VERSION_OUT = "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit abc, Release)\n"
+VERSION_OUT = f"Lean (version {standard_version()}, x86_64-unknown-linux-gnu, commit abc, Release)\n"
 
 
 class FakeRunner(LeanRunner):
@@ -18,7 +19,14 @@ class FakeRunner(LeanRunner):
     def __init__(self, root: Path, replies: dict[tuple[str, ...], Completed]) -> None:
         super().__init__(root)
         self.replies = replies
+        self.installed_specs: set[str] | None = None
         self.calls: list[list[str]] = []
+
+    def installed(self, spec: str) -> bool | None:
+        """Unknown unless a test names the installed toolchains."""
+        if self.installed_specs is None:
+            return None
+        return spec in self.installed_specs
 
     def run(self, args: list[str], cwd: Path) -> Completed:
         self.calls.append(args)
@@ -33,7 +41,7 @@ def project(tmp_path: Path) -> Path:
     root = tmp_path / "proj"
     root.mkdir()
     (root / "lakefile.toml").write_text('name = "proj"\n')
-    (root / "lean-toolchain").write_text("leanprover/lean4:v4.15.0\n")
+    (root / "lean-toolchain").write_text(standard_toolchain() + "\n")
     (root / "Proj.lean").write_text("theorem t : 1 = 1 := rfl\n")
     return root
 

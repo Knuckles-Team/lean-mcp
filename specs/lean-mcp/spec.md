@@ -34,7 +34,9 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 
 ### Edge Cases
 
-- A toolchain other than the pin is refused with `TOOLCHAIN_MISMATCH`.
+- A toolchain other than the host pin is refused with `TOOLCHAIN_MISMATCH`.
+- A project pinned to a Lean version that is not installed is refused with `TOOLCHAIN_MISSING` and the install command; nothing is downloaded.
+- A project whose package is missing, or whose Mathlib has no binary cache, is refused before any build with `DEPENDENCY_MISSING` or `DEPENDENCY_NOT_BUILT`.
 - A run past the time limit is killed and refused with `CHECK_TIMEOUT`.
 - A path outside the workspace root is refused with `PATH_OUTSIDE_WORKSPACE`.
 - An empty statement or proof artifact is refused with `STATEMENT_INVALID` or `PROOF_INVALID`.
@@ -46,6 +48,9 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 - **FR-003**: Pack. Rows: `CONN-LEAN-MCP-R003`.
 - **FR-004**: Surfaces. Rows: `CONN-LEAN-MCP-R004`.
 - **FR-005**: Bare check. Rows: `CONN-LEAN-MCP-R005`.
+- **FR-006**: One standard Lean version with a behind check. Rows: `CONN-LEAN-MCP-R007`.
+- **FR-007**: Side-by-side toolchains and dependency preflight. Rows: `CONN-LEAN-MCP-R008`, `CONN-LEAN-MCP-R009`.
+- **FR-008**: Export of one checked theorem (planned). Rows: `CONN-LEAN-MCP-R010`.
 
 ## Success Criteria
 
@@ -55,7 +60,7 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 
 ## Assumptions
 
-- The Lean toolchain is installed on the host that runs the connector.
+- The Lean toolchains the projects pin are installed with elan on the host that runs the connector.
 - A project keeps its sources at the project root, so a file path maps to a module name.
 - The SDK and engine contracts the rows cite are at the floors declared in `pyproject.toml`.
 

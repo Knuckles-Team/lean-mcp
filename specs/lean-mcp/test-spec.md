@@ -19,6 +19,27 @@
 | T-015 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_empty_inputs_are_refused` |
 | T-016 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_toolchain_mismatch_is_refused` |
 | T-017 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_a_bare_check_refuses_paths_outside_the_workspace` |
+| T-018 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_the_standard_is_one_stable_toolchain_spec` |
+| T-019 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_the_fixtures_derive_from_the_standard` |
+| T-020 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_no_other_file_names_the_version` |
+| T-021 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_behind_compares_stable_releases` |
+| T-022 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_the_check_exits_nonzero_when_behind` |
+| T-023 | `CONN-LEAN-MCP-R007` | `tests/test_standard.py::test_the_module_prints_the_spec_the_image_and_workflow_install` |
+| T-024 | `CONN-LEAN-MCP-R008` | `tests/test_toolchains.py::test_the_receipt_names_the_version_of_the_project_pin` |
+| T-025 | `CONN-LEAN-MCP-R008` | `tests/test_toolchains.py::test_a_missing_toolchain_is_refused_with_the_install_command_and_runs_nothing` |
+| T-026 | `CONN-LEAN-MCP-R008` | `tests/test_toolchains.py::test_every_spelling_of_a_pin_names_the_same_toolchain` |
+| T-027 | `CONN-LEAN-MCP-R008` | `tests/test_toolchains.py::test_the_installed_check_reads_the_elan_home_and_never_asks_the_network` |
+| T-028 | `CONN-LEAN-MCP-R008` | `tests/test_toolchains.py::test_the_host_pin_limits_the_host_to_one_version` |
+| T-029 | `CONN-LEAN-MCP-R009` | `tests/test_toolchains.py::test_a_package_that_is_not_on_the_host_is_refused_before_any_build` |
+| T-030 | `CONN-LEAN-MCP-R009` | `tests/test_toolchains.py::test_mathlib_without_its_binary_cache_is_refused_with_the_cache_command` |
+| T-031 | `CONN-LEAN-MCP-R009` | `tests/test_toolchains.py::test_a_present_cached_package_and_a_path_package_pass` |
+| T-032 | `CONN-LEAN-MCP-R009` | `tests/test_real_mathlib.py::test_real_mathlib_uses_the_binary_cache_and_never_starts_a_long_build` |
+| T-033 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_projects_pinned_to_different_versions_each_run_on_their_own` |
+| T-034 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_a_toolchain_that_is_not_installed_is_refused_and_not_downloaded` |
+| T-035 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_sorry_in_a_definition_fails_through_the_build_warning` |
+| T-036 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_extract_lists_only_what_a_person_wrote_and_finds_instances` |
+| T-037 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_extract_and_check_read_a_project_that_uses_the_module_system` |
+| T-038 | `CONN-LEAN-MCP-R007` | `tests/test_real_toolchain.py::test_real_receipt_names_the_standard_version_and_its_axioms` |
 
 ## Row test entries
 

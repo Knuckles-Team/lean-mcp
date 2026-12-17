@@ -9,6 +9,7 @@ import pytest
 
 from lean_mcp.api_client import BARE_CHECK, Api
 from lean_mcp.runner import Completed, LeanRefusal
+from lean_mcp.standard import standard_version
 
 from .conftest import VERSION_OUT, FakeRunner, info, make_api
 
@@ -33,7 +34,7 @@ def test_a_bare_statement_passes_with_the_connector_axioms(project):
     assert receipt["has_sorry"] is False
     assert receipt["axioms"] == ["Classical.choice", "Quot.sound", "propext"]
     assert receipt["checker_id"] == "lean4"
-    assert receipt["toolchain_version"] == "4.15.0"
+    assert receipt["toolchain_version"] == standard_version()
     assert receipt["declaration"] == BARE_CHECK
     assert len(receipt["artifact_digest"]) == 64
     assert runner.calls[-1][:3] == ["env", "lean", "--json"]

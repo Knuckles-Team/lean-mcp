@@ -14,10 +14,16 @@ from pathlib import Path
 from typing import Any
 
 CHECKER_ID = "lean4"
-SORRY_WARNING = "declaration uses 'sorry'"
+# Lean quotes `sorry` with straight quotes up to 4.15 and with backticks from 4.37 on.
+_SORRY_WARNING = re.compile(r"declaration uses [`']sorry[`']")
 _AXIOMS = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]", re.DOTALL)
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_.'«»]*$")
 _SKIP_DIRS = {".lake", ".git", "build"}
+
+
+def mentions_sorry(text: str) -> bool:
+    """Whether Lean's output carries the `declaration uses sorry` warning, in either quoting."""
+    return bool(_SORRY_WARNING.search(text))
 
 
 def valid_name(name: str) -> bool:

@@ -4,3 +4,4 @@ specs/*/status.json
 # Lean build output of the fixture projects
 .lake/
 build/
+tests/fixtures/**/lake-manifest.json

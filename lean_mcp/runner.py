@@ -7,6 +7,7 @@ Project code (a lakefile, a macro, a tactic) runs only inside that subprocess.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import signal
@@ -15,9 +16,22 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_TIMEOUT_S = 600
-_PASS_ENV = ("PATH", "HOME", "ELAN_HOME", "LANG", "TMPDIR")
+_PASS_ENV = (
+    "PATH",
+    "HOME",
+    "ELAN_HOME",
+    "LANG",
+    "TMPDIR",
+    "XDG_CACHE_HOME",
+    "MATHLIB_CACHE_DIR",
+)
 _VERSION = re.compile(r"\(version ([^,)\s]+)")
 _PIN = re.compile(r":v?([0-9][^\s]*)\s*$")
+_SPEC = re.compile(r"^[A-Za-z0-9._/:+-]+$")
+_DEFAULT_ORIGIN = "leanprover/lean4"
+# Packages that ship prebuilt binaries: building one from source takes hours, so a copy
+# without its build output is refused before any build starts. Value: a file the build leaves.
+PREBUILT_PACKAGES = {"mathlib": "Mathlib.olean"}
 
 
 class LeanRefusal(Exception):
@@ -112,19 +126,92 @@ class LeanRunner:
             ) from error
         return Completed(proc.returncode, out, err)
 
+    def pin_spec(self, project: Path) -> str:
+        """The toolchain spec the project's `lean-toolchain` names, normalised, or empty."""
+        pin_file = project / "lean-toolchain"
+        if not pin_file.is_file():
+            return ""
+        text = pin_file.read_text(encoding="utf-8").strip()
+        if not text or not _SPEC.match(text):
+            raise LeanRefusal(
+                "TOOLCHAIN_MISSING",
+                "the project's lean-toolchain is not a toolchain name",
+            )
+        origin, _, tag = text.rpartition(":")
+        if not origin:
+            origin, tag = _DEFAULT_ORIGIN, text
+        if tag[:1].isdigit():
+            tag = f"v{tag}"
+        return f"{origin}:{tag}"
+
+    def installed(self, spec: str) -> bool | None:
+        """Whether elan has `spec` installed; `None` when there is no elan home to ask."""
+        home = Path(os.environ.get("ELAN_HOME") or Path.home() / ".elan")
+        toolchains = home / "toolchains"
+        if not toolchains.is_dir():
+            return None
+        return (toolchains / spec.replace("/", "--").replace(":", "---")).is_dir()
+
     def toolchain_version(self, project: Path) -> str:
-        """The installed Lean version for `project`, refused when it differs from the pin."""
+        """The exact Lean version that will check `project`.
+
+        The project's `lean-toolchain` decides which installed toolchain runs. A toolchain
+        that is not installed is refused with the command that installs it, so elan never
+        downloads one on its own. `LEAN_TOOLCHAIN`, when set, limits the host to one version.
+        """
+        spec = self.pin_spec(project)
+        if spec and self.installed(spec) is False:
+            raise LeanRefusal(
+                "TOOLCHAIN_MISSING",
+                f"{spec} is not installed; install it with: elan toolchain install {spec}",
+            )
         done = self.run(["env", "lean", "--version"], project)
         found = _VERSION.search(done.stdout)
         if done.returncode != 0 or not found:
             raise LeanRefusal("TOOLCHAIN_MISSING", "lean did not report a version")
         version = found.group(1)
-        pin = self.pinned or _pin_of(project)
+        pin = self.pinned.removeprefix("v") or _pin_of(project)
         if pin and pin != version:
             raise LeanRefusal(
                 "TOOLCHAIN_MISMATCH", f"pinned {pin}, installed {version}"
             )
         return version
+
+    def require_dependencies(self, project: Path) -> None:
+        """Refuse a project whose dependencies are absent or, for Mathlib, not built.
+
+        The connector never downloads: it runs offline on what the host holds. A package of
+        `lake-manifest.json` that is not on disk, or a prebuilt package without its build
+        output, would make `lake` fetch or compile for hours, so it is refused up front.
+        """
+        manifest = project / "lake-manifest.json"
+        if not manifest.is_file():
+            return
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except ValueError as error:
+            raise LeanRefusal(
+                "DEPENDENCY_MISSING", "lake-manifest.json is not valid JSON"
+            ) from error
+        packages_dir = project / data.get("packagesDir", ".lake/packages")
+        for package in data.get("packages", []):
+            name = str(package.get("name", ""))
+            if package.get("type") == "path" or not name:
+                continue
+            where = packages_dir / name
+            if not where.is_dir():
+                raise LeanRefusal(
+                    "DEPENDENCY_MISSING",
+                    f"package {name} is not on this host; run `lake update` in the project "
+                    "once with network access (this connector never downloads)",
+                )
+            marker = PREBUILT_PACKAGES.get(name.lower())
+            if marker and not (where / ".lake/build/lib/lean" / marker).is_file():
+                raise LeanRefusal(
+                    "DEPENDENCY_NOT_BUILT",
+                    f"package {name} has no build output; run `lake exe cache get` in the "
+                    "project once to fetch it (building it from source takes hours)",
+                )
 
 
 def _pin_of(project: Path) -> str:

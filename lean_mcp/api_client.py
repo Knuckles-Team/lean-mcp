@@ -12,12 +12,12 @@ from pathlib import Path
 from typing import Any
 
 from .receipt import (
-    SORRY_WARNING,
     build_receipt,
     digest_of,
     digest_of_source,
     json_messages,
     lean_sources,
+    mentions_sorry,
     module_of,
     parse_axioms,
     valid_name,
@@ -47,7 +47,7 @@ class Api:
         fails on `sorry` and lists every axiom `#print axioms` reports.
         """
         project = self._runner.project(project_dir)
-        version = self._runner.toolchain_version(project)
+        version = self._prepare(project)
         if declaration and not file:
             raise LeanRefusal(
                 "DECLARATION_NEEDS_FILE", "name the file that holds the declaration"
@@ -63,7 +63,7 @@ class Api:
         if build:
             done = self._runner.run(build_args, project)
             passed = done.returncode == 0
-            has_sorry = SORRY_WARNING in done.stdout + done.stderr
+            has_sorry = mentions_sorry(done.stdout + done.stderr)
         names = [declaration] if declaration else self._theorems(project, modules)
         axioms: list[str] = []
         if passed and names:
@@ -95,7 +95,7 @@ class Api:
         seven fields; a `sorry` travels as a receipt and never as a refusal.
         """
         project = self._runner.project(project_dir)
-        version = self._runner.toolchain_version(project)
+        version = self._prepare(project)
         if not statement.strip():
             raise LeanRefusal("STATEMENT_INVALID", "the statement is empty")
         if not proof.strip():
@@ -112,7 +112,7 @@ class Api:
         found = parse_axioms(text)
         axioms = found.get(BARE_CHECK, [])
         passed = done.returncode == 0 and BARE_CHECK in found
-        has_sorry = SORRY_WARNING in done.stdout + done.stderr or "sorryAx" in axioms
+        has_sorry = mentions_sorry(done.stdout + done.stderr) or "sorryAx" in axioms
         return build_receipt(
             toolchain_version=version,
             declaration=BARE_CHECK,
@@ -125,7 +125,7 @@ class Api:
     def extract(self, project_dir: str, build: bool = True) -> dict[str, Any]:
         """GET /extract: list declarations and dependency edges of a project, read by Lean itself."""
         project = self._runner.project(project_dir)
-        version = self._runner.toolchain_version(project)
+        version = self._prepare(project)
         if build:
             done = self._runner.run(["build"], project)
             if done.returncode != 0:
@@ -166,6 +166,12 @@ class Api:
             "edges": edges,
             "module_edges": module_edges,
         }
+
+    def _prepare(self, project: Path) -> str:
+        """Pick the toolchain, refuse missing dependencies, and return the exact Lean version."""
+        version = self._runner.toolchain_version(project)
+        self._runner.require_dependencies(project)
+        return version
 
     def _sources(self, project: Path, file: str) -> list[Path]:
         if not file:

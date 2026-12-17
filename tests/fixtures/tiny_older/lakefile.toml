@@ -1,0 +1,5 @@
+name = "tiny_older"
+defaultTargets = ["TinyOlder"]
+
+[[lean_lib]]
+name = "TinyOlder"

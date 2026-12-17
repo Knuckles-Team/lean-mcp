@@ -26,9 +26,18 @@ _COMMON = (
     Refusal("PROJECT_NOT_FOUND", "the project has no lakefile"),
     Refusal("PATH_OUTSIDE_WORKSPACE", "the path leaves the workspace root"),
     Refusal(
-        "TOOLCHAIN_MISMATCH", "the installed toolchain differs from the pinned one"
+        "TOOLCHAIN_MISMATCH",
+        "the installed toolchain differs from the host pin (LEAN_TOOLCHAIN)",
     ),
-    Refusal("TOOLCHAIN_MISSING", "lean or lake is not installed"),
+    Refusal(
+        "TOOLCHAIN_MISSING",
+        "the project's Lean version is not installed; the refusal names the elan install command",
+    ),
+    Refusal("DEPENDENCY_MISSING", "a package of the project is not on this host"),
+    Refusal(
+        "DEPENDENCY_NOT_BUILT",
+        "a prebuilt package such as Mathlib has no build output; fetch its binary cache first",
+    ),
     Refusal("CHECK_TIMEOUT", "the run exceeded its time limit"),
 )
 

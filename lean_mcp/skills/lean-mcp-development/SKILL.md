@@ -59,8 +59,8 @@ environment. The canonical `.pre-commit-config.yaml` delegates
 `connector-standard`, `secrets`, `spec`, `tests-fast` and
 `dependency-readiness` to `Knuckles-Team/pipelines` at `rev: main`; do not
 replace those shared hooks with local copies or bypass a failing check.
-The unit tests mock `LeanRunner.run`; `tests/test_real_toolchain.py` runs the fixture projects only
-when `lake` is installed. Keep the receipt fields in sync with the engine's claim surface.
+The unit tests mock `LeanRunner.run`; `tests/test_real_toolchain.py` and `tests/test_real_mathlib.py` run the fixture projects only
+when `lake` is installed. The standard Lean version is the one file `lean_mcp/standard-toolchain`; never write a version number anywhere else. Keep the receipt fields in sync with the engine's claim surface.
 
 ## Connector-specific checks
 

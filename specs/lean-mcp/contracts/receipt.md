@@ -11,7 +11,7 @@ The receipt that `lean_check` and `lean_check_statement` return has seven fields
 | Field | Type | Meaning |
 |---|---|---|
 | `checker_id` | string | `lean4`. The pinned vocabulary is `{"lean4"}`; the consumer validates it and refuses drift such as `lean4-kernel` with `PROOF_RECEIPT_INVALID`. |
-| `toolchain_version` | string | The installed Lean version |
+| `toolchain_version` | string | The exact Lean version that ran, from the project's own `lean-toolchain` |
 | `declaration` | string | The declaration, the module, or the project name; `bare_check_statement` for a bare check |
 | `artifact_digest` | string | SHA-256 of the checked sources and pin files, or of the generated module source for a bare check; 64 lower-case hex characters |
 | `axioms` | list of string | Sorted axioms that `#print axioms` reports |
@@ -24,7 +24,7 @@ The receipt that `lean_check` and `lean_check_statement` return has seven fields
 
 ## Refusal codes
 
-`PROJECT_NOT_FOUND`, `PATH_OUTSIDE_WORKSPACE`, `TOOLCHAIN_MISMATCH`, `TOOLCHAIN_MISSING`, `CHECK_TIMEOUT`, `DECLARATION_NEEDS_FILE`, `DECLARATION_INVALID`, `FILE_NOT_FOUND`, `TOO_MANY_DECLARATIONS`. The bare check adds `STATEMENT_INVALID` and `PROOF_INVALID`. A refusal returns no receipt.
+`PROJECT_NOT_FOUND`, `PATH_OUTSIDE_WORKSPACE`, `TOOLCHAIN_MISMATCH`, `TOOLCHAIN_MISSING` (it names the `elan toolchain install` command), `DEPENDENCY_MISSING`, `DEPENDENCY_NOT_BUILT`, `CHECK_TIMEOUT`, `DECLARATION_NEEDS_FILE`, `DECLARATION_INVALID`, `FILE_NOT_FOUND`, `TOO_MANY_DECLARATIONS`. The bare check adds `STATEMENT_INVALID` and `PROOF_INVALID`. A refusal returns no receipt.
 
 ## Authoritative types
 

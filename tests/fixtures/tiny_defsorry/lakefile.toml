@@ -1,0 +1,5 @@
+name = "tiny_defsorry"
+defaultTargets = ["TinyDefSorry"]
+
+[[lean_lib]]
+name = "TinyDefSorry"

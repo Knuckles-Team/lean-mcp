@@ -29,4 +29,4 @@ where = ["."]
 include = ["lean_mcp*"]
 
 [tool.setuptools.package-data]
-lean_mcp = ["prompts/*.json", "skills/**/*", "ontology/**/*", "lean/*.lean"]
+lean_mcp = ["standard-toolchain", "prompts/*.json", "skills/**/*", "ontology/**/*", "lean/*.lean"]

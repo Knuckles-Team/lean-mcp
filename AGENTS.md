@@ -25,7 +25,7 @@ serves one tool per method. `lean_mcp/runner.py` is the only code that starts a 
 with no shell, a minimal environment, a working directory inside `LEAN_WORKSPACE_ROOT` and a timeout.
 `lean_mcp/receipt.py` builds the proof receipt. `lean_mcp/lean/Extract.lean` reads declarations from
 Lean's own environment. `lean_mcp/auth.py` builds the client, `lean_mcp/connector_sources.py` declares
-the data sources. Never install the toolchain on a development host; run tests on a build host.
+the data sources. The project's `lean-toolchain` decides the Lean version; `lean_mcp/standard-toolchain` is the one file that names the standard version (see `lean_mcp/standard.py`). Never install the toolchain on a development host; run tests on a build host.
 
 ## Release
 

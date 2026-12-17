@@ -7,6 +7,7 @@ import json
 import pytest
 
 from lean_mcp.runner import Completed, LeanRefusal
+from lean_mcp.standard import standard_version
 
 from .conftest import VERSION_OUT, info, make_api
 
@@ -39,7 +40,7 @@ def test_a_clean_proof_passes_with_standard_axioms(project):
     assert receipt["has_sorry"] is False
     assert receipt["axioms"] == ["Classical.choice", "Quot.sound", "propext"]
     assert receipt["checker_id"] == "lean4"
-    assert receipt["toolchain_version"] == "4.15.0"
+    assert receipt["toolchain_version"] == standard_version()
     assert receipt["declaration"] == "t"
     assert len(receipt["artifact_digest"]) == 64
     assert ["build", "Proj"] in runner.calls

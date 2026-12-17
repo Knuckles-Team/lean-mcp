@@ -53,7 +53,7 @@ No unknowns. Each row names the code it touches.
 
 Entry point `scion_sdk.connector`: `lean-mcp = "lean_mcp:connector"`.
 
-Settings: `LEAN_WORKSPACE_ROOT` (required), `LEAN_TIMEOUT_S` (default 600), `LAKE_BIN` (default `lake`), `LEAN_TOOLCHAIN` (optional pin; the project's `lean-toolchain` file is the default pin).
+Settings: `LEAN_WORKSPACE_ROOT` (required), `LEAN_TIMEOUT_S` (default 600), `LAKE_BIN` (default `lake`), `LEAN_TOOLCHAIN` (optional; limits the host to one version, otherwise the project's `lean-toolchain` file decides), `ELAN_HOME`, `XDG_CACHE_HOME` and `MATHLIB_CACHE_DIR` (passed through to `lake`). `lean_mcp/standard-toolchain` names the standard version the fixtures, tests, workflow and image derive from.
 
 Receipt: `checker_id` is `lean4`, the one value of the pinned vocabulary the consumer validates. `artifact_digest` is the sha256 digest of the checked sources and the pin files, or of the generated module source for a bare check. `axioms` is the sorted union of `#print axioms` output. `verdict` is `pass` only for a clean build with no `sorry`.
 

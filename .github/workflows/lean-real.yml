@@ -1,10 +1,14 @@
 name: Real Lean check
 
-# One real run on the fixture projects. Not a required check: it installs the
-# Lean toolchain with elan on the CI runner only.
+# Real runs on the fixture projects. Not a required check: it installs the Lean
+# toolchains with elan on the CI runner only. The versions come from the repository:
+# the standard from lean_mcp/standard-toolchain, the older one from the fixture that
+# proves side-by-side use, the Mathlib one from the Mathlib fixture.
 on:
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '23 6 * * 1'
   workflow_dispatch: {}
 
 permissions:
@@ -13,7 +17,7 @@ permissions:
 jobs:
   real-toolchain:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
@@ -21,5 +25,36 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the toolchains
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(uv run python -m lean_mcp.standard)"
+          elan toolchain install "$(cat tests/fixtures/tiny_older/lean-toolchain)"
       - name: Run the real-toolchain tests
         run: uv run --with pytest pytest -q tests/test_real_toolchain.py
+
+  standard-current:
+    # The standard version is the newest stable release, or this job fails.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+      - run: uv run python -m lean_mcp.standard --check
+
+  mathlib:
+    # Downloads the Mathlib sources and its binary cache (several GB): weekly and by hand only.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+      - name: Install elan and the Mathlib fixture toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat tests/fixtures/mathlib_tiny/lean-toolchain)"
+      - name: Run the Mathlib test
+        run: uv run --with pytest pytest -q tests/test_real_mathlib.py

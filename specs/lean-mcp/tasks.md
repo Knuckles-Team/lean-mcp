@@ -6,3 +6,7 @@
 - [ ] T004 [US1] CONN-LEAN-MCP-R004 Surfaces
 - [ ] T005 [US1] CONN-LEAN-MCP-R005 Bare check
 - [x] T006 [US1] CONN-LEAN-MCP-R006 Run on the scion-sdk the connector declares: bind the installed-version test.
+- [ ] T007 [US1] CONN-LEAN-MCP-R007 One standard Lean version and the behind check
+- [ ] T008 [US1] CONN-LEAN-MCP-R008 Projects pinned to different Lean versions side by side
+- [ ] T009 [US1] CONN-LEAN-MCP-R009 Dependencies and the Mathlib binary cache
+- [ ] T010 [US1] CONN-LEAN-MCP-R010 Export one checked theorem (planned)
