@@ -12,3 +12,4 @@
 - [ ] T010 [US1] CONN-LEAN-MCP-R010 Export one checked theorem (planned)
 - [ ] T011 [US1] CONN-LEAN-MCP-R011 Lean operator agent: use the Lean tools safely.
 - [ ] T012 [US1] CONN-LEAN-MCP-R012 Lean verifier agent: check each statement and report its receipt.
+- [ ] T013 [US1] CONN-LEAN-MCP-R013 The connector declares what it provides to the core.

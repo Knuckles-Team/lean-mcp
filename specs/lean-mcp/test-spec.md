@@ -42,6 +42,7 @@
 | T-038 | `CONN-LEAN-MCP-R007` | `tests/test_real_toolchain.py::test_real_receipt_names_the_standard_version_and_its_axioms` |
 | T-050 | `CONN-LEAN-MCP-R011` | `tests/test_agent_rows.py` | The prompt `lean-operator` has exactly one row and the row names only tools the prompt holds. |
 | T-051 | `CONN-LEAN-MCP-R012` | `tests/test_agent_rows.py` | The prompt `lean-verifier` has exactly one row and the row names only tools the prompt holds. |
+| T-052 | `CONN-LEAN-MCP-R013` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Row test entries
 
@@ -52,3 +53,4 @@
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-LEAN-MCP-R006` | n/a: the row reads a manifest and the installed distribution, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: an unsatisfied requirement fails the bound test whole | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-LEAN-MCP-R006` (the bound test fails when the installed scion-sdk leaves a declared range) |
+| `CONN-LEAN-MCP-R007` | n/a: the declaration is authored code | n/a: it needs only the SDK | n/a: read once at start | n/a: built whole | n/a: deterministic | n/a: bounded | n/a: it gates certification only | n/a: older SDKs never import the module |
