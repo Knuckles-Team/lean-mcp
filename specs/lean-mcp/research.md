@@ -58,8 +58,10 @@
 ## Review
 
 - Author: the verified-networks specification agent
-- Reviewer: spec-red-team reviewer (run before landing)
+- Reviewer: an independent adversarial reviewer, a fresh agent that saw only the specs (run 2026-12-17)
 - R-1: A result could read as a proof about the device or the weights. Closed by: CONN-LEAN-MCP-R033.5
 - R-2: A bound could be stated for a network outside the method. Closed by: CONN-LEAN-MCP-R033.4
 - R-3: A late claim could hide finished claims. Closed by: CONN-LEAN-MCP-R033.6
 - R-4: An elaboration could exhaust the host. Closed by: CONN-LEAN-MCP-R030.2
+- R-5: A bound claim can be read as a claim about weights. Closed by: CONN-LEAN-MCP-R033.4
+- R-6: An export match can rest on a structure the caller invented. Closed by: CONN-LEAN-MCP-R035

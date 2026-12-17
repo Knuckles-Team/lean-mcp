@@ -5,7 +5,7 @@ Consumer: data-science-mcp CONN-DATA-SCIENCE-MCP-NETWORK-TRAINING-R003
 
 ## Wire shape
 
-Request: the canonical description that was checked and `export_structure`: the ordered layers with operator, parameter shapes and number format, and no weight values. Response: the claim `export_matches` with `level` and two parts, `digest_equal` (`checked`) and `shapes_equal` (`proved`), or a refusal naming the first differing layer index. The response lists the weights, the runtime and the behaviour under `claims_not_made`.
+Request: the canonical description that was checked, `manifest_digest`, `weights_digest`, `artifact_digest` and `export_structure`: the ordered layers with operator, parameter shapes and number format, and no weight values. Response: the claim `export_matches` with `level` and two parts, `digest_equal` (`checked`) and `shapes_equal` (`proved`), or a refusal naming the first differing layer index. The response lists the weights, the runtime and the behaviour under `claims_not_made`.
 
 ## Refusal codes
 
