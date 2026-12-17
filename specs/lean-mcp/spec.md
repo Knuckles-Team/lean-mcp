@@ -46,12 +46,16 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 - **FR-003**: Pack. Rows: `CONN-LEAN-MCP-R003`.
 - **FR-004**: Surfaces. Rows: `CONN-LEAN-MCP-R004`.
 - **FR-005**: Bare check. Rows: `CONN-LEAN-MCP-R005`.
+- **FR-006**: Lean operator agent: use the Lean tools safely. Rows: `CONN-LEAN-MCP-R007`.
+- **FR-007**: Lean verifier agent: check each statement and report its receipt. Rows: `CONN-LEAN-MCP-R008`.
 
 ## Success Criteria
 
 - **SC-001**: A finished proof returns verdict `pass`; a `sorry` returns verdict `fail`. Rows: `CONN-LEAN-MCP-R001`.
 - **SC-002**: The pack declares no term that core declares. Rows: `CONN-LEAN-MCP-R003`.
 - **SC-003**: A bare statement and proof artifact return one receipt with the seven fields; a `sorry` stays a receipt with verdict `fail`. Rows: `CONN-LEAN-MCP-R005`.
+- **SC-004**: The prompt `lean-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEAN-MCP-R007`.
+- **SC-005**: The prompt `lean-verifier` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEAN-MCP-R008`.
 
 ## Assumptions
 
@@ -68,3 +72,5 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 | FR-003 | `CONN-LEAN-MCP-R003` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LEAN-MCP-R004` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-LEAN-MCP-R005` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LEAN-MCP-R007` | [plan.md](plan.md) | T-018 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-LEAN-MCP-R008` | [plan.md](plan.md) | T-019 | [test-spec.md](test-spec.md) |

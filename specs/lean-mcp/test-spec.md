@@ -19,6 +19,8 @@
 | T-015 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_empty_inputs_are_refused` |
 | T-016 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_toolchain_mismatch_is_refused` |
 | T-017 | `CONN-LEAN-MCP-R005` | `tests/test_bare_check.py::test_a_bare_check_refuses_paths_outside_the_workspace` |
+| T-018 | `CONN-LEAN-MCP-R007` | `tests/test_agent_rows.py` | The prompt `lean-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-019 | `CONN-LEAN-MCP-R008` | `tests/test_agent_rows.py` | The prompt `lean-verifier` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 
