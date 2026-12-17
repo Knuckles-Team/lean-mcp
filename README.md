@@ -107,7 +107,7 @@ A project is not tied to the standard: its own `lean-toolchain` file decides whi
 
 ### Mathlib and disk
 
-A project that depends on Mathlib needs two one-time steps on a host with network access, run in the project: `lake update` (fetches the sources) and `lake exe cache get` (fetches the prebuilt files). Until then the connector refuses the project with `DEPENDENCY_MISSING` or `DEPENDENCY_NOT_BUILT` instead of compiling Mathlib, which takes hours. With the cache in place a tiny theorem checks in seconds and rebuilds nothing. Plan the disk for: each Lean toolchain (about 3.5 GB each), and per Mathlib project the sources and the unpacked cache (see the measured figures in `specs/lean-mcp/plan.md`). Keep `ELAN_HOME` and the cache (`MATHLIB_CACHE_DIR`) on a large disk, not in a home directory.
+A project that depends on Mathlib needs two one-time steps on a host with network access, run in the project: `lake update` (fetches the sources) and `lake exe cache get` (fetches the prebuilt files). Until then the connector refuses the project with `DEPENDENCY_MISSING` or `DEPENDENCY_NOT_BUILT` instead of compiling Mathlib, which takes hours. With the cache in place a tiny theorem checks in seconds and rebuilds nothing. Plan the disk for (measured on Linux x86-64 with a recent Mathlib release): each recent Lean toolchain about 3.3 GB (an older one such as 4.15 about 1.2 GB), and per Mathlib project about 7.3 GB for the sources and the unpacked build output plus about 0.5 GB for the downloaded cache. The first `lake update` and `lake exe cache get` took under two minutes on a fast link; a check of one theorem afterwards takes seconds. Keep `ELAN_HOME` and the cache (`MATHLIB_CACHE_DIR`) on a large disk, not in a home directory.
 
 ---
 
