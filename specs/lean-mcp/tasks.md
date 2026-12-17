@@ -21,3 +21,4 @@
 - [ ] T016 [US1] CONN-LEAN-MCP-R033.5 Each claim states its level and the wording never promises more
 - [ ] T017 [US1] CONN-LEAN-MCP-R033.6 A late claim does not hide the claims that finished
 - [ ] T018 [US1] CONN-LEAN-MCP-R035 The trained export matches the checked description by digest and by structure
+- [ ] T019 [US1] CONN-LEAN-MCP-R036 The connector declares the capability class `proofs`

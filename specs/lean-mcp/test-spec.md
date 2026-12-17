@@ -39,6 +39,7 @@
 | `CONN-LEAN-MCP-R033.5` | n/a: the row takes no caller input | n/a: the levels are produced by the connector, not read from a caller | n/a: the function is pure | CONN-LEAN-MCP-R033.6 | n/a: pure | n/a: assembly does no unbounded work | n/a: the connector applies no principal | n/a: no stored format changes |
 | `CONN-LEAN-MCP-R033.6` | CONN-LEAN-MCP-R033.6 | n/a: invalid descriptions are refused by R033.1 | n/a: claims do not share state | CONN-LEAN-MCP-R033.6 | n/a: a retry is a new call with a new result | CONN-LEAN-MCP-R033.6 | n/a: the connector applies no principal | n/a: no stored format changes |
 | `CONN-LEAN-MCP-R035` | CONN-LEAN-MCP-R035 | CONN-LEAN-MCP-R035 | n/a: each call is one process | CONN-LEAN-MCP-R035 | n/a: the claim is a pure function of the two values | CONN-LEAN-MCP-R030.2 | n/a: the connector applies no principal | n/a: no stored format changes |
+| `CONN-LEAN-MCP-R036` | n/a: the row takes no caller input. | CONN-LEAN-MCP-R036 (the declaration lists the class once). | n/a: the declaration is static data. | n/a: the declaration loads whole or fails closed. | n/a: loading is repeatable. | n/a: loading has no wait. | n/a: the read follows the scope of the declaration. | n/a: no stored format changes. |
 
 ## Network check tests
 
@@ -52,3 +53,4 @@
 - **T-008** (`CONN-LEAN-MCP-R033.5`): Tests assert the fixed list in a result and scan the tool text, prompts and skills for the three words. (`tests/test_network_check.py::test_result_lists_claims_not_made_and_no_surface_says_verified`) (planned).
 - **T-009** (`CONN-LEAN-MCP-R033.6`): A test forces a timeout on the bound claim and sees the structural claims returned and the bound under `not_stated`. (`tests/test_network_check.py::test_one_timed_out_claim_leaves_the_finished_claims_in_the_result`) (planned).
 - **T-010** (`CONN-LEAN-MCP-R035`): Tests match an equal structure and then change one layer width; the second is refused with the layer index. (`tests/test_export_match.py::test_a_changed_layer_width_in_the_export_is_a_mismatch_naming_the_layer`) (planned).
+- **T-011** (`CONN-LEAN-MCP-R036`): A test reads the declaration and asserts the class `proofs` with the sensitivity read. (`tests/test_capability_declaration.py::test_the_connector_declares_the_proofs_class_with_read_sensitivity`) (planned).
