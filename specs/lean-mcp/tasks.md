@@ -10,3 +10,5 @@
 - [ ] T008 [US1] CONN-LEAN-MCP-R008 Projects pinned to different Lean versions side by side
 - [ ] T009 [US1] CONN-LEAN-MCP-R009 Dependencies and the Mathlib binary cache
 - [ ] T010 [US1] CONN-LEAN-MCP-R010 Export one checked theorem (planned)
+- [ ] T011 [US1] CONN-LEAN-MCP-R011 Lean operator agent: use the Lean tools safely.
+- [ ] T012 [US1] CONN-LEAN-MCP-R012 Lean verifier agent: check each statement and report its receipt.

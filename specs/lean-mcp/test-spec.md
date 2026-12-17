@@ -40,6 +40,8 @@
 | T-036 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_extract_lists_only_what_a_person_wrote_and_finds_instances` |
 | T-037 | `CONN-LEAN-MCP-R008` | `tests/test_real_toolchain.py::test_real_extract_and_check_read_a_project_that_uses_the_module_system` |
 | T-038 | `CONN-LEAN-MCP-R007` | `tests/test_real_toolchain.py::test_real_receipt_names_the_standard_version_and_its_axioms` |
+| T-050 | `CONN-LEAN-MCP-R011` | `tests/test_agent_rows.py` | The prompt `lean-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-051 | `CONN-LEAN-MCP-R012` | `tests/test_agent_rows.py` | The prompt `lean-verifier` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 
