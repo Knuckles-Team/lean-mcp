@@ -45,11 +45,15 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 - **FR-002**: Extract. Rows: `CONN-LEAN-MCP-R002`.
 - **FR-003**: Pack. Rows: `CONN-LEAN-MCP-R003`.
 - **FR-004**: Surfaces. Rows: `CONN-LEAN-MCP-R004`.
+- **FR-006**: Export. Rows: `CONN-LEAN-MCP-R010`.
+- **FR-007**: Network check. Rows: `CONN-LEAN-MCP-R033`, `CONN-LEAN-MCP-R033.1`, `CONN-LEAN-MCP-R033.2`, `CONN-LEAN-MCP-R033.3`, `CONN-LEAN-MCP-R033.4`.
+- **FR-008**: Receipt binding. Rows: `CONN-LEAN-MCP-R033.5`.
 - **FR-005**: Bare check. Rows: `CONN-LEAN-MCP-R005`.
 
 ## Success Criteria
 
 - **SC-001**: A finished proof returns verdict `pass`; a `sorry` returns verdict `fail`. Rows: `CONN-LEAN-MCP-R001`.
+- **SC-004**: A network check states each claim once with its level and never calls a network correct, safe or verified. Rows: `CONN-LEAN-MCP-R033.4`.
 - **SC-002**: The pack declares no term that core declares. Rows: `CONN-LEAN-MCP-R003`.
 - **SC-003**: A bare statement and proof artifact return one receipt with the seven fields; a `sorry` stays a receipt with verdict `fail`. Rows: `CONN-LEAN-MCP-R005`.
 
@@ -68,3 +72,6 @@ An agent holds a formal statement and needs a receipt that a checker accepted it
 | FR-003 | `CONN-LEAN-MCP-R003` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LEAN-MCP-R004` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-LEAN-MCP-R005` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LEAN-MCP-R010` | [plan.md](plan.md) | T-015 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-LEAN-MCP-R033.1` | [plan.md](plan.md) | T-022 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-LEAN-MCP-R033.5` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
