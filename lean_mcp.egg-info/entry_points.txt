@@ -1,0 +1,5 @@
+[console_scripts]
+lean-mcp = scion_sdk.cli:serve
+
+[scion_sdk.connector]
+lean-mcp = lean_mcp:connector
