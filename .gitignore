@@ -4,3 +4,6 @@ specs/*/status.json
 # Lean build output of the fixture projects
 .lake/
 build/
+
+# Logs, including downloaded build logs
+*.log
