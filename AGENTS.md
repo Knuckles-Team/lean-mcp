@@ -29,6 +29,9 @@ the data sources. Never install the toolchain on a development host; run tests o
 
 ## Release
 
+**This connector is not published on a package index. Do not push a release tag; install it from the
+repository. The steps below apply after a package name is decided.**
+
 Bump first, tag last. A tag whose commit still carries the previous version rebuilds the
 old version under the new tag and PyPI refuses it; the shared `python_pipeline.yml` guard
 fails when the tag differs from the package version or the version is already on PyPI.
