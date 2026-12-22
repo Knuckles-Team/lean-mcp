@@ -1,13 +1,10 @@
 # Lean Mcp
 ## CLI or API | MCP
 
-![PyPI - Version](https://img.shields.io/pypi/v/lean-mcp)
 ![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/lean-mcp)
 ![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/lean-mcp)
 ![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/lean-mcp)
 ![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/lean-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/lean-mcp)
 ![GitHub](https://img.shields.io/github/license/Knuckles-Team/lean-mcp)
 ![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/lean-mcp)
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/lean-mcp)
@@ -17,8 +14,6 @@
 ![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/lean-mcp)
 ![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/lean-mcp)
 ![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/lean-mcp)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/lean-mcp)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/lean-mcp)
 
 > **Documentation** — Installation, deployment, and usage are maintained in the
 > [official documentation](https://knuckles-team.github.io/lean-mcp/).
@@ -59,7 +54,7 @@
   "mcpServers": {
     "lean-mcp": {
       "command": "uvx",
-      "args": ["--from", "lean-mcp", "lean-mcp"],
+      "args": ["--from", "git+https://github.com/Knuckles-Team/lean-mcp", "lean-mcp"],
       "env": {"LEAN_WORKSPACE_ROOT": "/path/to/lean/projects"}
     }
   }
@@ -87,8 +82,10 @@ LEAN_WORKSPACE_ROOT=/workspace lean-mcp --transport streamable-http --port 8000
 
 ## Installation
 
+Install it from the repository. The connector is not published on a package index.
+
 ```sh
-pip install lean-mcp
+pip install "git+https://github.com/Knuckles-Team/lean-mcp"
 ```
 
 Install the Lean toolchain with `elan` on the host that runs the connector. Project code runs only inside the bounded subprocess.
