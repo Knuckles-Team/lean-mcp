@@ -56,6 +56,9 @@ Entry point `scion_sdk.connector`: `lean-mcp = "lean_mcp:connector"`.
 Settings: `LEAN_WORKSPACE_ROOT` (required), `LEAN_TIMEOUT_S` (default 600), `LAKE_BIN` (default `lake`), `LEAN_TOOLCHAIN` (optional pin; the project's `lean-toolchain` file is the default pin).
 
 Receipt: `checker_id` is `lean4`, the one value of the pinned vocabulary the consumer validates. `artifact_digest` is the sha256 digest of the checked sources and the pin files, or of the generated module source for a bare check. `axioms` is the sorted union of `#print axioms` output. `verdict` is `pass` only for a clean build with no `sorry`.
+MCP tool `lean_export` → `Api.export` → `LeanRunner.toolchain_version`, `LeanRunner.run_to_file` → `lean_mcp/export.py::store_export`; the resource template `lean-export://{export_digest}` → `lean_mcp/export.py::read_export`.
+
+MCP tool `lean_check_network` → `Api.check_network` → `lean_mcp/network_check.py::stage_network_module`, `run_claims`, `assemble_result` → `LeanRunner.run` → `build_receipt`.
 
 ## Phase 2: Task approach
 
@@ -79,4 +82,6 @@ MCP tool `lean_extract` → `Api.extract` → `Api._extract` → `LeanRunner.run
 
 ## Cross-repo seams
 
-- The receipt is recorded in the knowledge engine as evidence through its claim surface: `contracts/receipt.md` (provider rows `CONN-LEAN-MCP-R001` and `CONN-LEAN-MCP-R005`, consumer `MEDULLA-DECISION-ENGINE-R652.10`). The engine owns standing and the `formalizes` edge, and this connector never writes to the engine. On the seam: `checker_id` stays `lean4`, the one value of the pinned vocabulary the consumer validates, and drift is refused `PROOF_RECEIPT_INVALID`; a `sorry` travels as a receipt (`verdict fail`, `has_sorry true`), recorded as-is and never as a refusal; `LEAN_TIMEOUT_S` is the tool-level cap of every run, and the consumer's budget discipline is a separate layer above the cap.
+- The receipt is recorded in the knowledge engine as evidence through its claim surface: `contracts/receipt.md` (provider rows `CONN-LEAN-MCP-R001` and `CONN-LEAN-MCP-R005`, consumer `MEDULLA-DECISION-ENGINE-R652.10`); the four binding fields are provided by `CONN-LEAN-MCP-R033.5` and checked by `MEDULLA-LEAN-JUSTIFICATION-R012`. The engine owns standing and the `formalizes` edge, and this connector never writes to the engine. On the seam: `checker_id` stays `lean4`, the one value of the pinned vocabulary the consumer validates, and drift is refused `PROOF_RECEIPT_INVALID`; a `sorry` travels as a receipt (`verdict fail`, `has_sorry true`), recorded as-is and never as a refusal; `LEAN_TIMEOUT_S` is the tool-level cap of every run, and the consumer's budget discipline is a separate layer above the cap.
+- The proof export is read by the engine's independent checker: `contracts/proof-export.md` (provider `CONN-LEAN-MCP-R010`, consumers `MEDULLA-DECISION-ENGINE-R652.17`, `MEDULLA-DECISION-ENGINE-R652.18`, `MEDULLA-DECISION-ENGINE-R652.20`).
+- The network check is recorded by the engine: `contracts/network-check.md` (providers `CONN-LEAN-MCP-R033.1` to `CONN-LEAN-MCP-R033.4`, consumers `MEDULLA-LEAN-JUSTIFICATION-R011.1`, `MEDULLA-LEAN-JUSTIFICATION-R011.2`, `MEDULLA-NETWORK-DESIGN-R001.5`, `MEDULLA-NETWORK-DESIGN-R004.1`, `MEDULLA-NETWORK-DESIGN-R004.3`).

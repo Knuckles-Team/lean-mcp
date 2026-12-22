@@ -1,12 +1,14 @@
 # Receipt contract (CONN-LEAN-MCP-R001, CONN-LEAN-MCP-R005)
 
 Provider: lean-mcp CONN-LEAN-MCP-R001
+Provider: lean-mcp CONN-LEAN-MCP-R033.5
+Consumer: medulla MEDULLA-LEAN-JUSTIFICATION-R012
 Provider: lean-mcp CONN-LEAN-MCP-R005
 Consumer: medulla MEDULLA-DECISION-ENGINE-R652.10
 
 ## Wire shape
 
-The receipt that `lean_check` and `lean_check_statement` return has seven fields. The knowledge engine records it as proof evidence on a claim.
+The receipt that `lean_check` and `lean_check_statement` return has eleven fields (the seven below and the four of the table after it). The knowledge engine records it as proof evidence on a claim.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -21,6 +23,15 @@ The receipt that `lean_check` and `lean_check_statement` return has seven fields
 ## Bare check
 
 `lean_check_statement` takes a statement and a proof artifact directly. The connector stages the generated module in its own temporary staging; the caller never writes Lean source. `declaration` is the generated theorem `bare_check_statement` and `artifact_digest` is the SHA-256 of the generated module source. A `sorry` travels as a receipt (`verdict fail`, `has_sorry true`), is recorded as-is by the consumer and never counts as proven; it is not a refusal.
+
+Four fields bind the receipt to a job (CONN-LEAN-MCP-R033.5).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `toolchain_digest` | string | Lowercase-hex SHA-256 of the trimmed bare `toolchain_version` (`4.37.1` for the pinned release), never of the full version text |
+| `statement_digest` | string | The `statement_digest` argument of the call, empty when none is given |
+| `type_digest` | string | Lowercase-hex SHA-256 of the canonical rendering of the declaration's elaborated type |
+| `checker_run_id` | string | `lean4-` and 32 lowercase hex characters, new for each call |
 
 ## Refusal codes
 
