@@ -15,6 +15,39 @@ The connector checks Lean proofs against a pinned toolchain and returns a typed 
 
 The specs of this repository were read; none owns the Lean operations. The search `git grep -n "lean" -- specs` found nothing before this spec.
 
+## Overlap check
+
+Checked on 2026-12-22 against the connector repositories of the fleet by their descriptions and spec outcomes.
+
+- `theorema-connector` reads integer sequences and mathematical objects from public collections. It checks no proof.
+- `github-agent` reads repositories, files and commits. It runs no toolchain.
+- `data-science-mcp` runs numeric and training jobs. It issues no proof receipt.
+
+No other connector runs the Lean toolchain or returns a proof receipt.
+
+## Cross-connector use cases
+
+### CQ-1 Which proofs in a repository depend on a declaration that changed in the last release?
+
+- Join keys: the module path of the declaration to the file path of the code record.
+- OWL: :LeanModule rdfs:subClassOf core:Module.
+- SHACL: every :Declaration names exactly one :LeanModule through :declaredIn.
+- UQL: SELECT ?d ?m WHERE { ?d a lean:Declaration ; lean:declaredIn ?m ; lean:leanDependsOn ?changed }
+
+### CQ-2 Which mathematical objects of a public collection have a machine-checked theorem?
+
+- Join keys: the concept of the theorem to the concept of the mathematical object.
+- OWL: :Theorem rdfs:subClassOf :Declaration, which extends core:Concept.
+- SHACL: a :Theorem that names a concept names it by its address and not by its label.
+- UQL: SELECT ?t ?c WHERE { ?t a lean:Theorem ; core:relatedTo ?c . ?c a core:Concept }
+
+### CQ-3 Which claims about a trained network rest on a proof that a checker accepted?
+
+- Join keys: the digest of the network description in the receipt to the digest in the design record.
+- OWL: :Theorem rdfs:subClassOf :Declaration.
+- SHACL: every accepted receipt names one declaration and one toolchain digest.
+- UQL: SELECT ?t WHERE { ?t a lean:Theorem ; core:supports ?claim . ?claim a core:Claim }
+
 ## Scope and interfaces
 
 In scope: the `lean` and `lake` calls, the receipt mapping, the bare statement and proof-artifact check, the declaration extraction, the ontology pack, and the prompts, skills and tool-use contracts of each tool. Out of scope: claim standing, evidence storage and the `formalizes` edge, which the knowledge engine owns. Server start, version files, container files and gates, which the SDK and pipelines own.

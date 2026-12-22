@@ -30,6 +30,7 @@
 | `CONN-LEAN-MCP-R033.3` | CONN-LEAN-MCP-R033.1 | CONN-LEAN-MCP-R001 | n/a: each call runs its own process | CONN-LEAN-MCP-R033.4 | n/a: the same lists give the same claim | CONN-LEAN-MCP-R033.4 | n/a: the connector holds no engine scope; the arbora door admits the call | n/a: a new operator is one constant and one template change |
 | `CONN-LEAN-MCP-R033.4` | CONN-LEAN-MCP-R033.1 | CONN-LEAN-MCP-R001 | n/a: groups run as separate processes and the result keeps claim order | CONN-LEAN-MCP-R033.4 | n/a: the same inputs give the same result apart from the run id | CONN-LEAN-MCP-R033.4 | n/a: the connector holds no engine scope; the arbora door admits the call | n/a: the response fields equal the engine type and no field is added |
 | `CONN-LEAN-MCP-R033.5` | n/a: the row adds fields to receipts and takes one optional string argument | CONN-LEAN-MCP-R001 | n/a: the run id is random for each call | n/a: a receipt is built after the process ends | n/a: the digests are pure functions and the run id is new for each call | n/a: no timed path is added | n/a: the connector holds no engine scope; the arbora door admits the call | n/a: a receipt recorded before the fields decodes with empty fields on the engine side |
+| `CONN-LEAN-MCP-R034` | n/a: the row takes no input | n/a: the names are read from tracked files | n/a: a read of files | CONN-LEAN-MCP-R034 (a place with the old name fails the test) | n/a: a read of files | n/a: one repository of bounded size | n/a: a name gives no right | CONN-LEAN-MCP-R034 (a registration under the old name is replaced in the same release) |
 
 ## Row test entries
 
@@ -40,3 +41,4 @@
 - `CONN-LEAN-MCP-R033.3`: `tests/test_network_check.py::test_an_operator_outside_the_profile_is_a_checked_false_claim_naming_the_device_side` (planned, L1) checks a description with an operator the profile lacks and one the checker lacks.
 - `CONN-LEAN-MCP-R033.4`: `tests/test_network_check.py::test_the_result_holds_each_kind_once_in_claims_or_not_stated` (planned, L1) and the vector test load the vectors that the engine tests load.
 - `CONN-LEAN-MCP-R033.5`: `tests/test_receipt_binding.py::test_the_toolchain_digest_is_the_sha256_of_the_bare_version` (planned, L1) pins the digest of `4.37.1`.
+- `CONN-LEAN-MCP-R034`: planned L1 `tests/test_name.py::test_every_place_gives_the_one_name`.

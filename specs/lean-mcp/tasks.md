@@ -13,3 +13,8 @@
 - [ ] T009 [US3] CONN-LEAN-MCP-R033.2 Shape, parameter count and memory are proved about the description
 - [ ] T010 [US3] CONN-LEAN-MCP-R033.3 Operator support is checked against the device and against the checker
 - [ ] T011 [US3] CONN-LEAN-MCP-R033.4 The result assembles each claim once, with its level, and keeps finished claims when one is late
+- [ ] T012 [US1] CONN-LEAN-MCP-R034 Rename the connector.
+  - Files: `pyproject.toml`, `lean_mcp` (moved to `lean_connector`), new: `tests/test_name.py`.
+  - Outcome: The test must read the package, the entry point, the documents and the skills.
+  - Refusal triggers: n/a: the row states no refusal.
+  - Accept: `pytest tests/test_name.py::test_every_place_gives_the_one_name -q`.
