@@ -18,3 +18,20 @@
   - Outcome: The test must read the package, the entry point, the documents and the skills.
   - Refusal triggers: n/a: the row states no refusal.
   - Accept: `pytest tests/test_name.py::test_every_place_gives_the_one_name -q`.
+- [ ] T013 [US1] CONN-LEAN-MCP-R030 An offline cache and resource limits (rollup)
+- [ ] T014 [US1] CONN-LEAN-MCP-R030.1 An offline-ready build cache
+- [ ] T015 [US1] CONN-LEAN-MCP-R030.2 Every check runs under resource limits
+- [ ] T016 [US1] CONN-LEAN-MCP-R032 A verification environment for neural-network bounds, isolated and optional
+- [ ] T017 [US1] CONN-LEAN-MCP-R033.7 Output bounds and roundoff, where the method supports the network
+- [ ] T018 [US1] CONN-LEAN-MCP-R035 The trained export matches the checked description by digest and by structure
+- [ ] T019 [US1] CONN-LEAN-MCP-R036 The connector declares the capability class `proofs`
+- [ ] T020 [US1] CONN-LEAN-MCP-R008 Choose the version of the pin.
+  - Files: `lean_mcp/runner.py`, new: `tests/test_toolchains.py`.
+  - Outcome: The test must check two projects with two versions, one with a missing version and one on a limited host.
+  - Refusal triggers: TOOLCHAIN_MISSING, TOOLCHAIN_MISMATCH.
+  - Accept: `pytest tests/test_toolchains.py::test_two_pinned_versions_run_side_by_side -q`.
+- [ ] T021 [US1] CONN-LEAN-MCP-R009 Check the packages first.
+  - Files: `lean_mcp/runner.py`, new: `tests/test_toolchains.py`.
+  - Outcome: The test must check a project with a present, a missing and an unbuilt package.
+  - Refusal triggers: DEPENDENCY_MISSING, DEPENDENCY_NOT_BUILT.
+  - Accept: `pytest tests/test_toolchains.py::test_a_missing_or_unbuilt_package_is_refused_before_the_build -q`.
